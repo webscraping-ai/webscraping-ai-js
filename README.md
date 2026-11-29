@@ -41,10 +41,10 @@ const text = await client.text({
 });
 
 // CSS-selected HTML
-const heading = await client.selected({ url: 'https://example.com', selector: 'h1' });
+const title = await client.selected({ url: 'https://example.com', selector: 'title' });
 const multi = await client.selectedMultiple({
   url: 'https://example.com',
-  selectors: ['h1', 'p'],
+  selectors: ['title', 'p'],
 });
 
 // LLM-powered helpers
@@ -125,7 +125,7 @@ await client.serp({ q: 'coffee machines', location: austin!.canonical_name });
 ```
 
 Optional fields (`snippet`, `date`, `related_searches`, `pagination.next`,
-`search_information.showing_results_for` / `total_results`, and the location
+`search_information.showing_results_for`, and the location
 and multi-page fields) are omitted from the response when absent, not set to
 `null`.
 
@@ -300,9 +300,10 @@ The client returns the response body verbatim. Two shapes worth knowing:
 
 - **`fields`** wraps the extracted fields under `result`, every value a string
   or null: `{ result: { title: '...', price: null } }`.
-- **`selectedMultiple`** returns `string[][]`, not the flat `string[]` the
-  spec implies. This is an upstream (spec/server) drift; every official SDK
-  reproduces it.
+- **`selectedMultiple`** returns `string[][]`. The spec documents one inner
+  array per selector, in request order, but the API currently returns a single
+  inner array holding every match in document order (a known server bug), so
+  handle both shapes. Every official SDK passes it through unchanged.
 
 ## Development
 
