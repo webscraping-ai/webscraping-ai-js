@@ -106,10 +106,10 @@ const cases: Array<[string, () => Promise<unknown>, Check]> = [
   ['account', () => client.account(), notEmpty],
   ['html', () => client.html({ url: target, ...page }), notEmpty],
   ['text', () => client.text({ url: target, ...page }), notEmpty],
-  ['selected', () => client.selected({ url: target, selector: 'h1', ...page }), notEmpty],
+  ['selected', () => client.selected({ url: target, selector: 'title', ...page }), notEmpty],
   [
     'selected_multiple',
-    () => client.selectedMultiple({ url: target, selectors: ['h1', 'p'], ...page }),
+    () => client.selectedMultiple({ url: target, selectors: ['title', 'p'], ...page }),
     (r) =>
       Array.isArray(r) && r.some(nonEmpty)
         ? null

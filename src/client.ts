@@ -84,7 +84,7 @@ export interface SelectedOptions extends CommonRequestOptions {
 
 export interface SelectedMultipleOptions extends CommonRequestOptions {
   url: string;
-  /** CSS selectors of the areas to return. Omit to return the whole-page HTML. */
+  /** CSS selectors of the areas to return. Required by the API: without it the response is `[[]]`, never the whole page. */
   selectors?: readonly string[];
 }
 
@@ -217,7 +217,10 @@ export interface SerpResult {
       'Results for exact spelling' | 'Empty showing fixed spelling results' | 'Fully empty';
     /** The auto-corrected query, present only when a spelling fix was applied. */
     showing_results_for?: string;
-    /** Estimated total result count, when the upstream page reports it. */
+    /**
+     * Estimated total result count.
+     * @deprecated The API no longer returns this field; kept only for type compatibility.
+     */
     total_results?: number;
   };
   organic_results: SerpOrganicResult[];
@@ -379,9 +382,10 @@ export class WebScrapingAI {
   /**
    * `GET /selected-multiple` — HTML of multiple CSS-selected page areas.
    *
-   * **Response-shape note:** the live API currently wraps the result in an
-   * outer array (`Array<Array<string>>`), not the flat array the spec
-   * implies. The client passes the response through unchanged.
+   * **Response-shape note:** the spec documents one inner array per selector,
+   * in request order, but the live API currently returns a single inner array
+   * holding every match in document order (a known server bug), so handle
+   * both shapes. The client passes the response through unchanged.
    */
   selectedMultiple(options: SelectedMultipleOptions): Promise<unknown> {
     return this.get('/selected-multiple', options);
