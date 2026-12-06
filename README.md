@@ -33,7 +33,7 @@ const client = new WebScrapingAI({ apiKey: 'YOUR_API_KEY' });
 // Full HTML
 const html = await client.html({ url: 'https://example.com' });
 
-// Visible text, optionally as structured JSON
+// Page as Markdown (boilerplate stripped), optionally wrapped in JSON
 const text = await client.text({
   url: 'https://example.com',
   text_format: 'json',
