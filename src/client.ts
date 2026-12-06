@@ -64,7 +64,7 @@ export interface CommonRequestOptions {
 
 export interface HtmlOptions extends CommonRequestOptions {
   url: string;
-  /** Return the value returned by `js_script` instead of the rendered HTML. */
+  /** Return the value of `js_script`'s last expression instead of the rendered HTML. */
   return_script_result?: boolean;
   /** Response wrapping: 'json' wraps under `{result: "..."}`. */
   format?: 'json' | 'text';

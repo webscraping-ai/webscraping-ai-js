@@ -6,7 +6,7 @@ All notable changes to `webscraping-ai` will be documented in this file.
 
 ### Changed
 
-- Docs: `text()` returns the page as Markdown (boilerplate stripped), not "visible text"; `js_script` only runs on `html()` (other endpoints ignore it) and a top-level `return` is a syntax error.
+- Docs: `text()` returns the page as Markdown (boilerplate stripped), not "visible text"; `js_script` only runs on `html()` (other endpoints ignore it) and a top-level `return` is a syntax error (`return_script_result` returns the value of its last expression).
 - `proxy` accepts `'auto'` (tries datacenter, then residential, then stealth in one request and bills only the tier that worked; can't be combined with `custom_proxy`).
 - Docs: `timeout` max is 25000 ms (larger values are capped), not 30000; `js_timeout` max is 20000 ms.
 - Docs: `format: 'json'` wraps the body as `{result: ...}`, not `{html: ...}`.
