@@ -54,7 +54,11 @@ export interface CommonRequestOptions {
   error_on_404?: boolean;
   /** Throw a 500-level API error if the target page redirects. */
   error_on_redirect?: boolean;
-  /** Custom JavaScript snippet to evaluate on the target page. */
+  /**
+   * Custom JavaScript snippet to evaluate on the target page. Only `html()` runs it; the other
+   * endpoints accept and ignore it. It is evaluated as a script whose value is its last
+   * expression, so a top-level `return` is a syntax error.
+   */
   js_script?: string;
 }
 
@@ -369,7 +373,7 @@ export class WebScrapingAI {
     return this.get('/html', options);
   }
 
-  /** `GET /text` — visible text content of the target page. */
+  /** `GET /text` — the target page as Markdown (boilerplate stripped; headings, lists and links kept). */
   text(options: TextOptions): Promise<unknown> {
     return this.get('/text', options);
   }
