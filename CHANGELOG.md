@@ -6,6 +6,7 @@ All notable changes to `webscraping-ai` will be documented in this file.
 
 ### Changed
 
+- Docs: `text()` returns the page as Markdown (boilerplate stripped), not "visible text"; `js_script` only runs on `html()` (other endpoints ignore it) and a top-level `return` is a syntax error (`return_script_result` returns the value of its last expression).
 - `proxy` accepts `'auto'` (tries datacenter, then residential, then stealth in one request and bills only the tier that worked; can't be combined with `custom_proxy`).
 - Docs: `timeout` max is 25000 ms (larger values are capped), not 30000; `js_timeout` max is 20000 ms.
 - Docs: `format: 'json'` wraps the body as `{result: ...}`, not `{html: ...}`.
@@ -13,7 +14,7 @@ All notable changes to `webscraping-ai` will be documented in this file.
 - Docs: `data()` `country` has no fixed `us` default: Indeed country sites (e.g. uk.indeed.com) use that site's country, everything else `us`.
 - Docs: `/ai/fields` `{result: {...}}` shape (values are strings or null) is documented in the spec now; it's no longer described as a divergence.
 - Docs: `/data` lists the retryable, uncharged 500 `timeout` and `ai_unavailable` errors; the books.toscrape.com example now shows type `book` and currency `£`.
-- Docs: example.com no longer has an `<h1>`, so the README and `bin/smoke.ts` select `title` (and `title`, `p`); `selectedMultiple()` `selectors` is required (without it the API returns `[[]]`); the `selectedMultiple()` shape note now says the spec documents one array per selector while the API currently returns one array with every match (server bug); `SerpResult` `search_information.total_results` is `@deprecated` (the API no longer returns it).
+- Docs: example.com no longer has an `<h1>`, so the README and `bin/smoke.ts` select `title` (and `title`, `p`); `selectedMultiple()` `selectors` is required (without it the API returns `[[]]`); the `selectedMultiple()` shape note now says the response holds one array per selector, in request order; `SerpResult` `search_information.total_results` is `@deprecated` (the API no longer returns it).
 - `bin/smoke.ts`: the any-site `/data` check also accepts a 500 `ai_unavailable`.
 
 ## 4.3.0 — 2026-10-24

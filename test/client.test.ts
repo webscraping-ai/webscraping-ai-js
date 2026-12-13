@@ -117,7 +117,7 @@ describe('endpoint methods', () => {
   });
 
   it('selectedMultiple: form-encodes selectors without [] brackets', async () => {
-    const { fn, calls } = fakeFetch(jsonResponse([['x', 'y']]));
+    const { fn, calls } = fakeFetch(jsonResponse([['x'], ['y']]));
     const client = new WebScrapingAI({ apiKey: API_KEY, fetch: fn });
     await client.selectedMultiple({
       url: 'https://example.com',

@@ -33,7 +33,7 @@ const client = new WebScrapingAI({ apiKey: 'YOUR_API_KEY' });
 // Full HTML
 const html = await client.html({ url: 'https://example.com' });
 
-// Visible text, optionally as structured JSON
+// Page as Markdown (boilerplate stripped), optionally wrapped in JSON
 const text = await client.text({
   url: 'https://example.com',
   text_format: 'json',
@@ -300,10 +300,10 @@ The client returns the response body verbatim. Two shapes worth knowing:
 
 - **`fields`** wraps the extracted fields under `result`, every value a string
   or null: `{ result: { title: '...', price: null } }`.
-- **`selectedMultiple`** returns `string[][]`. The spec documents one inner
-  array per selector, in request order, but the API currently returns a single
-  inner array holding every match in document order (a known server bug), so
-  handle both shapes. Every official SDK passes it through unchanged.
+- **`selectedMultiple`** returns `string[][]`: one inner array per selector,
+  in request order, each holding the inner HTML of every element that
+  selector matched (empty when nothing matches). Every official SDK passes it
+  through unchanged.
 
 ## Development
 
