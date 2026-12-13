@@ -386,10 +386,9 @@ export class WebScrapingAI {
   /**
    * `GET /selected-multiple` — HTML of multiple CSS-selected page areas.
    *
-   * **Response-shape note:** the spec documents one inner array per selector,
-   * in request order, but the live API currently returns a single inner array
-   * holding every match in document order (a known server bug), so handle
-   * both shapes. The client passes the response through unchanged.
+   * Resolves to one inner array per selector, in request order, each holding
+   * the HTML of every element that selector matched. The client passes the
+   * response through unchanged.
    */
   selectedMultiple(options: SelectedMultipleOptions): Promise<unknown> {
     return this.get('/selected-multiple', options);
