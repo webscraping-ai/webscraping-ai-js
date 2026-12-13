@@ -301,8 +301,9 @@ The client returns the response body verbatim. Two shapes worth knowing:
 - **`fields`** wraps the extracted fields under `result`, every value a string
   or null: `{ result: { title: '...', price: null } }`.
 - **`selectedMultiple`** returns `string[][]`: one inner array per selector,
-  in request order, each holding the HTML of every element that selector
-  matched. Every official SDK passes it through unchanged.
+  in request order, each holding the inner HTML of every element that
+  selector matched (empty when nothing matches). Every official SDK passes it
+  through unchanged.
 
 ## Development
 

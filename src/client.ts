@@ -387,8 +387,8 @@ export class WebScrapingAI {
    * `GET /selected-multiple` — HTML of multiple CSS-selected page areas.
    *
    * Resolves to one inner array per selector, in request order, each holding
-   * the HTML of every element that selector matched. The client passes the
-   * response through unchanged.
+   * the inner HTML of every element that selector matched (empty when nothing
+   * matches). The client passes the response through unchanged.
    */
   selectedMultiple(options: SelectedMultipleOptions): Promise<unknown> {
     return this.get('/selected-multiple', options);
