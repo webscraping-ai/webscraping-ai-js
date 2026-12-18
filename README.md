@@ -21,7 +21,7 @@ Requires Node.js 20 or newer. Also works in any runtime with a global `fetch`
 
 ## Quick start
 
-[Sign up](https://webscraping.ai/auth/sign_up) to get an API key — a free
+[Sign up](https://webscraping.ai/) to get an API key — a free
 trial, no credit card required. Your key lives in the
 [dashboard](https://webscraping.ai/dashboard).
 
