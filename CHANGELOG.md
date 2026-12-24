@@ -16,8 +16,8 @@ All notable changes to `webscraping-ai` will be documented in this file.
 - Docs: `/data` lists the retryable, uncharged 500 `timeout` and `ai_unavailable` errors; the books.toscrape.com example now shows type `book` and currency `£`.
 - Docs: example.com no longer has an `<h1>`, so the README and `bin/smoke.ts` select `title` (and `title`, `p`); `selectedMultiple()` `selectors` is required (without it the API returns `[[]]`); the `selectedMultiple()` shape note now says the response holds one array per selector, in request order; `SerpResult` `search_information.total_results` is `@deprecated` (the API no longer returns it).
 - `bin/smoke.ts`: the any-site `/data` check also accepts a 500 `ai_unavailable`.
-- Docs: `serp()`'s `page` is 1–3, not 1–100. Google requires sign-in beyond page 3, so the server rejects a higher `page` with a 400 (not billed). `pages` is 1–3: a run that would go past page 3 stops there and is billed for the pages returned. No client-side range checks.
-- `SerpResult['pagination']` has `pages_capped?: boolean` (`true` when the run stopped at page 3); `next` is also omitted after page 3.
+- Docs: `serp()` no longer states numeric `page`/`pages` limits (the old 1–100 and up to 5 were wrong); the current limits are in the API docs (https://webscraping.ai/docs#serp).
+- `SerpResult['pagination']` has `pages_capped?: boolean` (`true` when the API stopped a `pages` run at its page limit).
 
 ## 4.3.0 — 2026-10-24
 

@@ -120,18 +120,17 @@ export interface SerpOptions {
   /** Two-letter language code for the results (API default: 'en'). */
   hl?: string;
   /**
-   * Results page number, 1-based, 10 results per page (API default: 1).
-   * From 1 to 3: Google requires sign-in beyond page 3, so the server rejects
-   * higher values with a 400 (not billed). Must be an integer >= 1.
+   * Results page to fetch, 1-based, 10 results per page (API default: 1).
+   * Must be an integer >= 1; the server checks the upper limit (a 400, not
+   * billed; see https://webscraping.ai/docs#serp).
    */
   page?: number;
   /**
    * Number of consecutive results pages to fetch in one call, starting at
-   * `page`, from 1 to 3 (API default: 1). Duplicates across pages are removed,
-   * `position` counts through the combined list and each result gets a `page`
-   * field. Billed per results page returned. A run that would go past page 3,
-   * where Google requires sign-in, stops there (`pagination.pages_capped`).
-   * Must be an integer >= 1; the server checks the range.
+   * `page` (API default: 1). Duplicates across pages are removed, `position`
+   * counts through the combined list and each result gets a `page` field.
+   * Billed per results page returned. The API may stop early (see
+   * `pagination`). Must be an integer >= 1; the server checks the range.
    */
   pages?: number;
   /**
@@ -237,13 +236,13 @@ export interface SerpResult {
     /** How many pages came back and were billed. Present only when `pages` > 1. */
     pages_returned?: number;
     /**
-     * `true` when `page` + `pages` - 1 went past page 3, where Google requires
-     * sign-in, so the run stopped at page 3. Omitted otherwise.
+     * `true` when the API stopped the run at its page limit (see
+     * https://webscraping.ai/docs#serp). Omitted otherwise.
      */
     pages_capped?: boolean;
     /**
      * Next page number after the last page returned; omitted when there is no
-     * further page and after page 3.
+     * further page, including past the API's page limit.
      */
     next?: number;
   };

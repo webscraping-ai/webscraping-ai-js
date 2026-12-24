@@ -341,7 +341,7 @@ describe('endpoint methods', () => {
     });
   });
 
-  it('serp: returns pages_capped when the run stops at page 3', async () => {
+  it('serp: returns pages_capped when the API cuts the run short', async () => {
     const body = {
       search_parameters: { engine: 'google', q: 'coffee', gl: 'us', hl: 'en', page: 2, pages: 3 },
       search_information: {
