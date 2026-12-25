@@ -120,16 +120,17 @@ export interface SerpOptions {
   /** Two-letter language code for the results (API default: 'en'). */
   hl?: string;
   /**
-   * Results page number, 1-based, 10 results per page (API default: 1).
-   * Must be an integer >= 1; the server rejects values above 100 with a 400 (not billed).
+   * Results page to fetch, 1-based, 10 results per page (API default: 1).
+   * Must be an integer >= 1; the server checks the upper limit (a 400, not
+   * billed; see https://webscraping.ai/docs#serp).
    */
   page?: number;
   /**
    * Number of consecutive results pages to fetch in one call, starting at
    * `page` (API default: 1). Duplicates across pages are removed, `position`
    * counts through the combined list and each result gets a `page` field.
-   * Billed per results page returned. Must be an integer >= 1; the server
-   * rejects values above 5 (or past page 100) with a 400 (not billed).
+   * Billed per results page returned. The API may stop early (see
+   * `pagination`). Must be an integer >= 1; the server checks the range.
    */
   pages?: number;
   /**
@@ -234,7 +235,15 @@ export interface SerpResult {
     current: number;
     /** How many pages came back and were billed. Present only when `pages` > 1. */
     pages_returned?: number;
-    /** Next page number after the last page returned; omitted when there is no further page. */
+    /**
+     * `true` when the API stopped the run at its page limit (see
+     * https://webscraping.ai/docs#serp). Omitted otherwise.
+     */
+    pages_capped?: boolean;
+    /**
+     * Next page number after the last page returned; omitted when there is no
+     * further page, including past the API's page limit.
+     */
     next?: number;
   };
 }
