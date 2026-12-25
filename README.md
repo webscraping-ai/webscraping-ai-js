@@ -72,7 +72,7 @@ const info = await client.account();
 `serp()` returns parsed Google results for a query. It takes `q` (required),
 `engine` (`'google'`, the default), `gl` (country; defaults to the country of
 the location, otherwise `'us'`), `hl` (language, default `'en'`), `page`
-(1–100, 10 results per page; the server rejects values above 100 with a 400),
+(results page to fetch, 10 results per page),
 `pages`, `location`, `uule`, `lat`, `lon` and `radius` — none of the
 page-scraping options apply. `params` passes extra scalar query parameters
 through as-is, with the same rules as `data()`'s (`api_key`, `q`, `__proto__`
@@ -84,10 +84,12 @@ Every search runs from one fixed location — `location`, `lat` + `lon` or
 are consistent, and `gl` defaults to the location's country. `location` is a
 name such as `'Austin,Texas,United States'` or `'Austin, TX'`, or an `id` from
 `serpLocations()`; an unknown name returns a 400 (not charged). `radius` (meters,
-1–1000) applies around `location` or `lat`/`lon`. `pages` (1–5) fetches
+1–1000) applies around `location` or `lat`/`lon`. `pages` fetches
 consecutive pages starting at `page` as one de-duplicated list: `position`
 counts through the combined list, each result gets a `page` field and
 `pagination.pages_returned` says how many pages came back (and were billed).
+The API may stop early; `pagination.pages_capped` is `true` when it stopped at
+its page limit (see the [API docs](https://webscraping.ai/docs#serp)).
 Combinations (`location` vs `uule` vs `lat`/`lon`, `radius` without a location)
 and ranges are checked by the server (400, not charged).
 

@@ -341,6 +341,25 @@ describe('endpoint methods', () => {
     });
   });
 
+  it('serp: returns pages_capped when the API cuts the run short', async () => {
+    const body = {
+      search_parameters: { engine: 'google', q: 'coffee', gl: 'us', hl: 'en', page: 2, pages: 3 },
+      search_information: {
+        query_displayed: 'coffee',
+        organic_results_state: 'Results for exact spelling',
+      },
+      organic_results: [],
+      pagination: { current: 2, pages_returned: 2, pages_capped: true },
+    };
+    const { fn, calls } = fakeFetch(jsonResponse(body));
+    const client = new WebScrapingAI({ apiKey: API_KEY, fetch: fn });
+    const out = await client.serp({ q: 'coffee', page: 2, pages: 3 });
+
+    expect(out.pagination.pages_capped).toBe(true);
+    expect(out.pagination.next).toBeUndefined();
+    expect(calls[0]!.url.searchParams.get('pages')).toBe('3');
+  });
+
   it('serp: sends uule as given', async () => {
     const { fn, calls } = fakeFetch(jsonResponse({ organic_results: [] }));
     const client = new WebScrapingAI({ apiKey: API_KEY, fetch: fn });
