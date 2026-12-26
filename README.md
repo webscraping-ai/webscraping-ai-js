@@ -16,7 +16,7 @@ npm install webscraping-ai
 # or: pnpm add webscraping-ai / yarn add webscraping-ai / bun add webscraping-ai
 ```
 
-Requires Node.js 20 or newer. Also works in any runtime with a global `fetch`
+Requires Node.js 22 or newer. Also works in any runtime with a global `fetch`
 (Bun, Deno, Cloudflare Workers, modern browsers).
 
 ## Quick start

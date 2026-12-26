@@ -18,6 +18,7 @@ All notable changes to `webscraping-ai` will be documented in this file.
 - `bin/smoke.ts`: the any-site `/data` check also accepts a 500 `ai_unavailable`.
 - Docs: `serp()` no longer states numeric `page`/`pages` limits (the old 1–100 and up to 5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp).
 - `SerpResult['pagination']` has `pages_capped?: boolean` (`true` when the API stopped a `pages` run at its page limit).
+- Requires Node.js 22 or newer (`engines.node` was `>=20`; Node 20 reached end of life on 2026-04-30). CI tests on Node 22, 24 and 26.
 
 ## 4.3.0 — 2026-10-24
 
