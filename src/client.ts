@@ -370,7 +370,7 @@ export class WebScrapingAI {
     const fetchImpl = options.fetch ?? (globalThis.fetch as FetchLike | undefined);
     if (!fetchImpl) {
       throw new WebScrapingAIError(
-        'No fetch implementation found. Pass one as `fetch` or run on Node 18+ / a runtime with a global fetch.',
+        'No fetch implementation found. Pass one as `fetch` or run on Node 22+ / a runtime with a global fetch.',
       );
     }
     this.fetchImpl = fetchImpl;
