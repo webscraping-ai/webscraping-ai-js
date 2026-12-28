@@ -8,7 +8,6 @@ All notable changes to `webscraping-ai` will be documented in this file.
 
 - Docs: `text()` returns the page as Markdown (boilerplate stripped), not "visible text"; `js_script` only runs on `html()` (other endpoints ignore it) and a top-level `return` is a syntax error (`return_script_result` returns the value of its last expression).
 - `proxy` accepts `'auto'` (tries datacenter, then residential, then stealth in one request and bills only the tier that worked; can't be combined with `custom_proxy`).
-- Docs: `timeout` max is 25000 ms (larger values are capped), not 30000; `js_timeout` max is 20000 ms.
 - Docs: `format: 'json'` wraps the body as `{result: ...}`, not `{html: ...}`.
 - Docs: `selected()` without a selector, or with one that matches nothing, fails with a 400 "Element not found"; it never returns the whole page.
 - Docs: `data()` `country` has no fixed `us` default: Indeed country sites (e.g. uk.indeed.com) use that site's country, everything else `us`.
@@ -16,7 +15,7 @@ All notable changes to `webscraping-ai` will be documented in this file.
 - Docs: `/data` lists the retryable, uncharged 500 `timeout` and `ai_unavailable` errors; the books.toscrape.com example now shows type `book` and currency `£`.
 - Docs: example.com no longer has an `<h1>`, so the README and `bin/smoke.ts` select `title` (and `title`, `p`); `selectedMultiple()` `selectors` is required (without it the API returns `[[]]`); the `selectedMultiple()` shape note now says the response holds one array per selector, in request order; `SerpResult` `search_information.total_results` is `@deprecated` (the API no longer returns it).
 - `bin/smoke.ts`: the any-site `/data` check also accepts a 500 `ai_unavailable`.
-- Docs: `serp()` no longer states numeric `page`/`pages` limits (the old 1–100 and up to 5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp).
+- Docs: exact API limits (`timeout`, `js_timeout`, and `serp()`/`serpLocations()` parameters such as `page`, `pages`, `radius` and `limit`) are no longer stated; the current limits are in the API docs (https://webscraping.ai/docs).
 - `SerpResult['pagination']` has `pages_capped?: boolean` (`true` when the API stopped a `pages` run at its page limit).
 - Requires Node.js 22 or newer (`engines.node` was `>=20`; Node 20 reached end of life on 2026-04-30). CI tests on Node 22, 24 and 26.
 - The "No fetch implementation found" error now says Node 22+, not Node 18+.

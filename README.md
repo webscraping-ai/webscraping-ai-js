@@ -83,8 +83,8 @@ Every search runs from one fixed location — `location`, `lat` + `lon` or
 `uule`, otherwise the capital of the `gl` country — so repeats and later pages
 are consistent, and `gl` defaults to the location's country. `location` is a
 name such as `'Austin,Texas,United States'` or `'Austin, TX'`, or an `id` from
-`serpLocations()`; an unknown name returns a 400 (not charged). `radius` (meters,
-1–1000) applies around `location` or `lat`/`lon`. `pages` fetches
+`serpLocations()`; an unknown name returns a 400 (not charged). `radius` (in
+meters) applies around `location` or `lat`/`lon`. `pages` fetches
 consecutive pages starting at `page` as one de-duplicated list: `position`
 counts through the combined list, each result gets a `page` field and
 `pagination.pages_returned` says how many pages came back (and were billed).
@@ -115,7 +115,7 @@ console.log(local.search_parameters.location_used); // 'Austin,Texas,United Stat
 ```
 
 `serpLocations()` looks up names for `location` (free). It takes an optional
-`q` (part of an English location name) and `limit` (1–10, default 10) and
+`q` (part of an English location name) and `limit` (default 10) and
 resolves to `SerpLocation[]`, most populous first; pass a result's
 `canonical_name` (or `id`) as `location`:
 

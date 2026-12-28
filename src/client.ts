@@ -30,11 +30,11 @@ export interface ClientOptions {
 export interface CommonRequestOptions {
   /** Custom HTTP headers to forward to the target page. */
   headers?: Record<string, string>;
-  /** Maximum page-retrieval time in ms (API default: 10000, max 25000; larger values are capped). */
+  /** Maximum page-retrieval time in ms (API default: 10000; the API caps larger values, see https://webscraping.ai/docs). */
   timeout?: number;
   /** Execute on-page JavaScript via a headless browser (API default: true). */
   js?: boolean;
-  /** Max JS rendering time in ms after page load (API default: 2000, max 20000). */
+  /** Max JS rendering time in ms after page load (API default: 2000). */
   js_timeout?: number;
   /** CSS selector to wait for before returning the page content. */
   wait_for?: string;
@@ -146,16 +146,16 @@ export interface SerpOptions {
    */
   uule?: string;
   /**
-   * Latitude of the search origin in decimal degrees (-90 to 90). Requires
+   * Latitude of the search origin in decimal degrees. Requires
    * `lon`. Must be a finite number; sent as a plain decimal with at most 7
    * fractional digits.
    */
   lat?: number;
-  /** Longitude of the search origin in decimal degrees (-180 to 180). Requires `lat`. */
+  /** Longitude of the search origin in decimal degrees. Requires `lat`. */
   lon?: number;
   /**
-   * Radius in meters around `location` or `lat`/`lon` (server: 1 to 1000).
-   * Must be an integer >= 1.
+   * Radius in meters around `location` or `lat`/`lon`. Must be an
+   * integer >= 1; the server checks the upper limit.
    */
   radius?: number;
   /**
@@ -254,7 +254,7 @@ export interface SerpLocationsOptions {
   q?: string;
   /**
    * Maximum number of locations to return (API default: 10). Must be an
-   * integer >= 1; the server rejects values above 10 with a 400.
+   * integer >= 1; the server checks the upper limit (a 400).
    */
   limit?: number;
 }
